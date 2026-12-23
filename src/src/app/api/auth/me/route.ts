@@ -19,7 +19,12 @@ export async function GET(req:NextRequest){
   const [ur,gr]=await Promise.all([fetch('https://discord.com/api/users/@me',{headers,cache:'no-store'}),fetch('https://discord.com/api/users/@me/guilds',{headers,cache:'no-store'})]);
   if(!ur.ok)throw new Error('discord_user_fetch_failed');
   const rawUser=await ur.json(),rawGuilds=gr.ok?await gr.json():[];
-  const user={id:rawUser.id,username:rawUser.username,global_name:rawUser.global_name||rawUser.username,avatar:rawUser.avatar,email:rawUser.email||null,verified:rawUser.verified===true,guilds:Array.isArray(rawGuilds)?rawGuilds.map((g:any)=>({id:g.id,name:g.name,icon:g.icon,owner:g.owner===true,permissions:String(g.permissions||'0'),isOwner:g.owner===true,isAdmin:(BigInt(g.permissions||'0')&8n)===8n})):[]};
+  const botToken=process.env.DISCORD_BOT_TOKEN||'';
+  const manageable=Array.isArray(rawGuilds)?rawGuilds.filter((g:any)=>g.owner===true||(BigInt(g.permissions||'0')&8n)===8n):[];
+  const botGuilds=botToken?await Promise.all(manageable.map(async(g:any)=>{
+   try{const check=await fetch('https://discord.com/api/v10/guilds/'+g.id,{headers:{Authorization:'Bot '+botToken},cache:'no-store'});return check.ok?g:null}catch{return null}
+  })): [];
+  const user={id:rawUser.id,username:rawUser.username,global_name:rawUser.global_name||rawUser.username,avatar:rawUser.avatar,email:rawUser.email||null,verified:rawUser.verified===true,guilds:botGuilds.filter(Boolean).map((g:any)=>({id:g.id,name:g.name,icon:g.icon,owner:g.owner===true,permissions:String(g.permissions||'0'),isOwner:g.owner===true,isAdmin:(BigInt(g.permissions||'0')&8n)===8n}))};
   const out=NextResponse.json({user},{headers:{'Cache-Control':'no-store, private'}});
   if(refreshed)out.cookies.set('umi_session',seal(session,secret),{httpOnly:true,secure:true,sameSite:'lax',path:'/',maxAge:604800});
   return out;
