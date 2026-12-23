@@ -19,13 +19,13 @@ export default function ManageServer(){
  const [bot,setBot]=useState<BotStatus|null>(null),[botLoading,setBotLoading]=useState(true),[active,setActive]=useState('overview');
  const [settings,setSettings]=useState<any>(null),[settingsLoading,setSettingsLoading]=useState(false),[saving,setSaving]=useState(false),[notice,setNotice]=useState('');
  const [draft,setDraft]=useState<any>({});
+ const connected=bot?.connected===true;
  useEffect(()=>{if(!connected||active==='overview')return;let live=true;setSettingsLoading(true);setNotice('');fetch('/api/servers/'+params.id+'/settings',{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||'โหลดข้อมูลไม่สำเร็จ');if(live){setSettings(d);setDraft(d.guild||{});}}).catch(e=>{if(live)setNotice(e.message||'โหลดข้อมูลไม่สำเร็จ')}).finally(()=>{if(live)setSettingsLoading(false)});return()=>{live=false}},[active,connected,params.id]);
  const saveSettings=async()=>{setSaving(true);setNotice('');try{const r=await fetch('/api/servers/'+params.id+'/settings',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)});const d=await r.json();if(!r.ok)throw new Error(d.error||'บันทึกไม่สำเร็จ');setSettings((s:any)=>({...s,guild:d.guild}));setDraft((v:any)=>({...v,...d.guild}));setNotice('บันทึกการตั้งค่าไปยัง Discord แล้ว')}catch(e){setNotice(e instanceof Error?e.message:'บันทึกไม่สำเร็จ')}finally{setSaving(false)}};
  const setField=(key:string,value:any)=>setDraft((s:any)=>({...s,[key]:value}));
 
  useEffect(()=>{let live=true;fetch('/api/servers/'+params.id,{cache:'no-store'}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||'ไม่มีสิทธิ์เข้าถึงเซิร์ฟเวอร์');if(!d.server?.canManage)throw new Error('บัญชีนี้ไม่มีสิทธิ์จัดการเซิร์ฟเวอร์');if(live)setServer(d.server)}).catch(e=>{if(live)setError(e.message||'เกิดข้อผิดพลาด')}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[params.id]);
  useEffect(()=>{let live=true;fetch('/api/servers/'+params.id+'/bot',{cache:'no-store'}).then(async r=>({ok:r.ok,data:await r.json()})).then(({data})=>{if(live)setBot(data)}).catch(()=>{if(live)setBot({configured:true,connected:false,error:'connection_check_failed'})}).finally(()=>{if(live)setBotLoading(false)});return()=>{live=false}},[params.id]);
- const connected=bot?.connected===true;
  const role=server?.owner?'เจ้าของเซิร์ฟเวอร์':'ผู้ดูแลเซิร์ฟเวอร์';
  const botLabel=botLoading?'กำลังตรวจสอบ':!bot?.configured?'ยังไม่ได้ตั้งค่า Token':connected?(bot.bot?.username||'Asanagi Umi'):(bot?.error==='bot_not_in_server'?'บอทยังไม่ได้อยู่ในเซิร์ฟเวอร์':'ยังไม่เชื่อมต่อ');
  return <main className="control-shell">
