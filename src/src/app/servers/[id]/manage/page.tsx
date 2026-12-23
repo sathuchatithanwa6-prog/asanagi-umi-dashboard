@@ -64,7 +64,7 @@ export default function ManageServer(){
        {notice&&<div className="live-settings-notice">{notice}</div>}
       </>}
      </section>
-     <footer className="control-footer"><span>ASANAGI UMI CONTROL CENTER</span><span>SECURE SERVER SESSION · {server.id}</span></footer>
+     <div className="control-footer"><span>ASANAGI UMI CONTROL CENTER</span><span>SECURE SERVER SESSION · {server.id}</span></div>
     </div>
    </>}
   </section>
