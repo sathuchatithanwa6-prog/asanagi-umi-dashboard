@@ -18,6 +18,9 @@ async function authorize(req:NextRequest,id:string){
  if(!guild)throw new Error('not_a_member');
  const perms=BigInt(guild.permissions||'0');
  if(guild.owner!==true&&(perms&8n)!==8n)throw new Error('forbidden');
+ const botGuild=await fetch('https://discord.com/api/v10/guilds/'+encodeURIComponent(id),{headers:{Authorization:'Bot '+token},cache:'no-store'});
+ if(botGuild.status===404)throw new Error('bot_not_in_server');
+ if(!botGuild.ok)throw new Error('bot_access_check_failed');
  return {token};
 }
 const api=(id:string,path:string,token:string,init?:RequestInit)=>fetch('https://discord.com/api/v10/guilds/'+encodeURIComponent(id)+path,{...init,headers:{Authorization:'Bot '+token,'Content-Type':'application/json',...(init?.headers||{})},cache:'no-store'});
