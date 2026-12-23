@@ -8,12 +8,12 @@ export async function GET(req:NextRequest){
  const raw=req.cookies.get('umi_session')?.value,secret=process.env.SESSION_SECRET;
  if(!raw||!secret)return NextResponse.json({user:null},{status:401});
  try{
-  let session=open(raw,secret);
+  let session=open(raw,secret);let refreshed=false;
   if(!session.accessToken||!session.refreshToken)throw new Error('invalid_session');
   if(Number(session.expiresAt)<Date.now()+60000){
    const refresh=await fetch('https://discord.com/api/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:clientId,client_secret:process.env.DISCORD_CLIENT_SECRET||'',grant_type:'refresh_token',refresh_token:session.refreshToken}),cache:'no-store'});
    if(!refresh.ok)throw new Error('session_expired');
-   const next=await refresh.json();session={accessToken:next.access_token,refreshToken:next.refresh_token||session.refreshToken,expiresAt:Date.now()+Number(next.expires_in||604800)*1000};
+   const next=await refresh.json();session={accessToken:next.access_token,refreshToken:next.refresh_token||session.refreshToken,expiresAt:Date.now()+Number(next.expires_in||604800)*1000};refreshed=true;
   }
   const headers={Authorization:'Bearer '+session.accessToken};
   const [ur,gr]=await Promise.all([fetch('https://discord.com/api/users/@me',{headers,cache:'no-store'}),fetch('https://discord.com/api/users/@me/guilds',{headers,cache:'no-store'})]);
@@ -21,7 +21,7 @@ export async function GET(req:NextRequest){
   const rawUser=await ur.json(),rawGuilds=gr.ok?await gr.json():[];
   const user={id:rawUser.id,username:rawUser.username,global_name:rawUser.global_name||rawUser.username,avatar:rawUser.avatar,email:rawUser.email||null,verified:rawUser.verified===true,guilds:Array.isArray(rawGuilds)?rawGuilds.map((g:any)=>({id:g.id,name:g.name,icon:g.icon,owner:g.owner===true,permissions:String(g.permissions||'0'),isOwner:g.owner===true,isAdmin:(BigInt(g.permissions||'0')&8n)===8n})):[]};
   const out=NextResponse.json({user},{headers:{'Cache-Control':'no-store, private'}});
-  if(Number(session.expiresAt)<Date.now()+60000)out.cookies.set('umi_session',seal(session,secret),{httpOnly:true,secure:true,sameSite:'lax',path:'/',maxAge:604800});
+  if(refreshed)out.cookies.set('umi_session',seal(session,secret),{httpOnly:true,secure:true,sameSite:'lax',path:'/',maxAge:604800});
   return out;
  }catch(error){console.error('session_read_failed',error instanceof Error?error.message:'unknown');const out=NextResponse.json({user:null},{status:401});out.cookies.delete('umi_session');return out;}
 }
