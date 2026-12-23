@@ -63,7 +63,7 @@ export default function ManageServer(){
        {active==="welcome"&&<div className="live-settings-grid"><article className="live-settings-card"><span>NOTIFICATION CHANNEL</span><h2>ช่องทางแจ้งเตือน</h2><p>เลือกห้องประกาศอัปเดตของเซิร์ฟเวอร์ ระบบจะบันทึกค่าลง Discord โดยตรง</p><label>ห้องแจ้งเตือนและประกาศ</label><select value={draft.public_updates_channel_id||""} onChange={e=>setField("public_updates_channel_id",e.target.value||null)}><option value="">ไม่กำหนด</option>{(settings.channels||[]).filter((c:any)=>c.type===0||c.type===5).map((c:any)=><option key={c.id} value={c.id}># {c.name}</option>)}</select><label>ห้องข้อความระบบ</label><select value={draft.system_channel_id||""} onChange={e=>setField("system_channel_id",e.target.value||null)}><option value="">ไม่กำหนด</option>{(settings.channels||[]).filter((c:any)=>c.type===0).map((c:any)=><option key={c.id} value={c.id}># {c.name}</option>)}</select><div className="live-settings-actions"><button disabled={saving} onClick={saveSettings}>{saving?"กำลังบันทึก…":"บันทึกการตั้งค่า"}</button></div></article><article className="live-settings-card"><span>DISCORD STATUS</span><h2>สถานะการบันทึก</h2><p>เมื่อกดบันทึก ระบบจะส่งค่าผ่านบอทไปยัง Discord และแสดงผลสำเร็จหรือข้อผิดพลาดที่นี่</p>{notice&&<div className="live-settings-notice">{notice}</div>}</article></div>}
        {notice&&<div className="live-settings-notice">{notice}</div>}
       </div>
-     </section>
+     </section>}
      <div className="control-footer"><span>ASANAGI UMI CONTROL CENTER</span><span>SECURE SERVER SESSION · {server.id}</span></div>
     </div>
    </>}
