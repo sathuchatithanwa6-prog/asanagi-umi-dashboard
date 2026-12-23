@@ -1,6 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {randomBytes} from 'node:crypto';
-const REDIRECT_URI=process.env.DISCORD_REDIRECT_URI||'https://asanagi-umi-dashboard-asanagi-umi.vercel.app/api/auth/callback';
+const REDIRECT_URI='https://asanagi-umi-dashboard-asanagi-umi.vercel.app/api/auth/callback';
 export async function POST(req:NextRequest){
  try{
   const body=await req.json();const token=body?.token;const secret=process.env.TURNSTILE_SECRET_KEY;
