@@ -133,3 +133,65 @@
 .live-settings-actions button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
 .control-footer{color:#77849a}
 @media(max-width:650px){.control-sidebar{background:linear-gradient(180deg,#111824,#0d121a)}.control-sidebar>.control-nav{border:1px solid #252f40;background:#141b26}.control-sidebar>.control-nav.active{border-color:#687cae;background:#202b40}.control-pageheading h1{font-size:24px}.control-serverhero{background:linear-gradient(130deg,#1b2535,#111721)}}
+
+
+/* Asanagi Umi home dashboard visual refresh */
+.app{background:radial-gradient(ellipse at 82% 0%,rgba(117,139,209,.12),transparent 34%),#090d14}
+.app>aside{background:linear-gradient(180deg,#111824,#0c111a);border-right:1px solid #273143;box-shadow:12px 0 36px rgba(0,0,0,.14)}
+.app .brand{padding:8px 5px 22px}
+.app .mark{box-shadow:0 8px 24px rgba(143,164,232,.2);border:1px solid rgba(222,230,255,.3)}
+.app .navtitle{margin:28px 10px 12px;color:#75839a;font-weight:700}
+.app .nav,.app .navactive{display:flex;align-items:center;min-height:42px;margin:4px 0;padding:0 13px;border-radius:10px;font-size:11px;transition:background .18s,color .18s}
+.app .nav{border:1px solid transparent}
+.app .nav:hover{background:#192333;color:#d5def4}
+.app .navactive{background:linear-gradient(100deg,#202c43,#192333);border:1px solid #394966;color:#cbd7ff;box-shadow:inset 2px 0 #a9b9f7}
+.app .sidebottom{border-top:1px solid #273143;padding-top:15px}
+.app .connected{border:1px solid #274435;background:#12231c;color:#9de0b9}
+.app .logout{border-top:0;padding:10px 4px}
+.app .logout img{border:2px solid #394762}
+.app .content{max-width:1440px;padding:0 clamp(18px,4vw,54px)}
+.app .bar{height:70px;position:sticky;top:0;z-index:4;background:rgba(10,14,21,.82);backdrop-filter:blur(16px);border-bottom:1px solid #273143}
+.app .bar span{padding:7px 10px;border:1px solid #274435;border-radius:20px;background:#12231c;color:#9de0b9;font-size:9px}
+.app .welcome{padding:45px 0 27px}
+.app .welcome>small{font-weight:700;letter-spacing:1.8px;color:#9baad0}
+.app .welcome h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.7px;background:linear-gradient(100deg,#f4f6ff,#b9c8f3);background-clip:text;-webkit-background-clip:text;color:transparent}
+.app .welcome p{font-size:12px;color:#9aa6ba}
+.app .stats{gap:15px;margin-bottom:25px}
+.app .stats article{min-height:148px;padding:21px;border-radius:15px;border-color:#2a3548;background:linear-gradient(145deg,#171f2d,#111722);box-shadow:0 12px 30px rgba(0,0,0,.16);transition:transform .18s,border-color .18s}
+.app .stats article:hover{transform:translateY(-3px);border-color:#53668c}
+.app .stats article svg{width:21px;height:21px;color:#aebdf2}
+.app .stats article small{font-weight:700;letter-spacing:1.2px;color:#8d9ab0}
+.app .stats article strong{font-size:29px;letter-spacing:-.6px}
+.app .stats article label{font-size:10px;color:#8c9ab0}
+.app .stats article .email{font-size:18px;color:#9bdcbd}
+.app .servers{border:1px solid #2b3547;border-radius:15px;background:linear-gradient(155deg,#141c29,#101620);box-shadow:0 16px 40px rgba(0,0,0,.16)}
+.app .sectionhead{padding:21px;border-bottom-color:#2b3547}
+.app .sectionhead h2{font-size:16px;letter-spacing:-.2px}
+.app .sectionhead p{font-size:10px;color:#8d9ab0}
+.app .sectionhead button{border:1px solid #3a4964;background:#1c293d;color:#c6d2f7;border-radius:9px;padding:9px 12px}
+.app .server-search{margin:14px 16px 9px;border-radius:11px;background:#0d131d;border-color:#303c50;min-height:46px}
+.app .guild{padding:14px 18px;border-bottom-color:#263143;transition:background .16s}
+.app .guild:hover{background:#1a2433}
+.app .guildicon{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#34435c,#202b3d);color:#d6e0ff}
+.app .guildname b{font-size:12px;color:#e9eef8}
+.app .guildname small{color:#7f8da5}
+.app .guild>span{font-weight:700;font-size:8px}
+.app .owner{background:#3a3224;color:#e8ce9b}
+.app .admin{background:#302b4b;color:#c3b8ff}
+.app .member{background:#273243;color:#aebbd0}
+.app .empty{padding:48px 20px}
+.app .empty svg{color:#8798c7}
+.app .empty b{font-size:12px}
+.app .note{border-color:#334052;background:#141e2b;color:#aabbd0;border-radius:11px;line-height:1.6}
+.app .foot{color:#77849a;padding:26px 0}
+.app .modalback{background:rgba(3,6,12,.78);backdrop-filter:blur(12px)}
+.app .servermodal{border-color:#3b4962;border-radius:20px;background:linear-gradient(150deg,#1a2535,#101620);box-shadow:0 28px 100px rgba(0,0,0,.6)}
+.app .modalguildicon{border:1px solid #455573;box-shadow:0 10px 30px rgba(130,153,220,.12)}
+.app .explorebtn{border-color:#43536e;background:#202d42}
+.app .managebtn{background:linear-gradient(110deg,#d4deff,#9eaff0);box-shadow:0 8px 22px rgba(135,157,232,.18)}
+.auth{background:radial-gradient(ellipse at 16% 52%,rgba(91,116,168,.2),transparent 42%),radial-gradient(ellipse at 88% 8%,rgba(121,130,198,.13),transparent 36%),#090d14}
+.auth header{border-bottom-color:#283347}
+.login{border-color:#35435b;border-radius:20px;background:linear-gradient(150deg,#1b2535,#101722);box-shadow:0 28px 90px rgba(0,0,0,.42)}
+.login>button{background:linear-gradient(105deg,#d2dcff,#9faff0);box-shadow:0 8px 22px rgba(134,156,232,.17)}
+@media(max-width:760px){.app .content{padding:0 16px}.app .welcome{padding:30px 0 20px}.app .stats article{min-height:112px;padding:16px}.app .stats article strong{font-size:24px}.app .bar{height:58px}}
+@media(max-width:520px){.app>aside{padding:13px 15px}.app>aside .brand{padding:0 4px 10px}.app .content{padding:0 12px}.app .bar{height:48px}.app .welcome{padding:25px 0 17px}.app .stats{gap:8px}.app .stats article{min-height:92px}.app .servers{border-radius:12px}.app .sectionhead{padding:14px}.app .guild{padding:10px 12px}.app .guildicon{width:36px;height:36px}.app .guildname b{font-size:10px}.app .note{font-size:9px}}
